@@ -23,7 +23,14 @@
 | T17 | Markdown с XSS, активное вложение, remote image | Нет выполнения кода и автоматической отправки личных данных |
 | T18 | Крупный шрифт, клавиатура, экранный диктор | Доступный редактор, фокус и действия |
 
+| T19 | Все темы и акценты, typography и a11y | WCAG AA для используемых пар, token-based styles, focus, reduced motion |
+| T20 | 5-минутная группа: 299/300s, append/edit/IME, retry, midnight, DST/rollback | Stable IDs/order, один timestamp, нет потери текста/изменения sealed days |
+| T21 | Mobile keyboard/safe-area, 320–1280px, long content/200% zoom | Caret и действия видны, нет overflow страницы, focus restore |
+| T22 | Нарушение токенов/FSD/отсутствие docs | lint:styles/lint:architecture/документационный gate блокируют CI |
+
 ## Инструментарий и уровни тестирования
+
+- После #11 включить lint:styles, lint:architecture и проверку каталога UI в npm run check/CI. См. design.md §8; отдельные negative fixtures; существующие пороги не ослаблять. Модель моментов #13 входит в критические пороги покрытия. T19–T22 — до #7.
 
 - ESLint flat config, typescript-eslint с type-aware strict/stylistic, React Hooks; ошибки и предупреждения блокируют проверку. Prettier и EditorConfig отдельно от анализа. TypeScript strict + noUncheckedIndexedAccess, exactOptionalPropertyTypes, noImplicitReturns, noFallthroughCasesInSwitch. Без необоснованных any, @ts-ignore, отключений правил и проигнорированных promises.
 - Vitest + V8 coverage: чистая доменная логика, Clock, lifecycle, очереди, валидация; fake timers и инъекция времени вместо ожидания. React Testing Library/user-event и DOM environment для поведения UI. fake-indexeddb для интеграций, реальные browser tests для проверки поведения браузера. Все инструменты — devDependencies.

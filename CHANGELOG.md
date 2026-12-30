@@ -4,6 +4,8 @@
 
 ### Added
 
+- Спецификации SemVer, build identity, CHANGELOG, локального диагностического журнала и ручного отчёта об ошибке по концепции More Food v2; epic #17 и задачи #18–#21. Только документация и постановки, runtime не реализован.
+
 - План следующего этапа #16: специализированная библиотека тем, typed token contract с единым источником CSS/TS, рецепты и полная матрица типографики компонентов. Это задания/заготовки для агентов, не реализованные зависимости.
 
 - CSS foundation: semantic light/dark themes, пять акцентов, typography, spacing, geometry, safe-area, motion, reset и FSD-каркас с контрактами слоёв. Standalone contrast tests; React integration и CI ещё предстоят.

@@ -1,6 +1,6 @@
 # Testing and acceptance
 
-Документ описывает будущие проверки, не результаты уже выполненных тестов. Выбор тестового инструментария — после создания проекта; предпочтение минимальному набору, достаточному для unit и browser tests.
+Документ описывает будущие проверки, не результаты уже выполненных тестов. Инструментарий и обязательные проверки определены ниже; реализация начинается в #1 и #8.
 
 | ID | Сценарий | Ожидаемый результат |
 |---|---|---|
@@ -22,6 +22,29 @@
 | T16 | Обновление SW, старая вкладка, миграция | Нет потери данных, понятный blocked flow |
 | T17 | Markdown с XSS, активное вложение, remote image | Нет выполнения кода и автоматической отправки личных данных |
 | T18 | Крупный шрифт, клавиатура, экранный диктор | Доступный редактор, фокус и действия |
+
+## Инструментарий и уровни тестирования
+
+- ESLint flat config, typescript-eslint с type-aware strict/stylistic, React Hooks; ошибки и предупреждения блокируют проверку. Prettier и EditorConfig отдельно от анализа. TypeScript strict + noUncheckedIndexedAccess, exactOptionalPropertyTypes, noImplicitReturns, noFallthroughCasesInSwitch. Без необоснованных any, @ts-ignore, отключений правил и проигнорированных promises.
+- Vitest + V8 coverage: чистая доменная логика, Clock, lifecycle, очереди, валидация; fake timers и инъекция времени вместо ожидания. React Testing Library/user-event и DOM environment для поведения UI. fake-indexeddb для интеграций, реальные browser tests для проверки поведения браузера. Все инструменты — devDependencies.
+- Playwright: Chromium и WebKit, desktop и мобильный viewport, production preview, независимые contexts. Проверки реального Android/iOS обязательны для подтверждения системных API; эмуляция не является их заменой.
+- Тесты проверяют публичное поведение и инварианты, а не детали реализации. Для исправления дефекта — воспроизводящий regression test. Позитивные и негативные сценарии, отказ хранилища, конфликты и восстановление. Fixtures только синтетические, без пользовательских данных.
+- Стабильность: никакой зависимости от реального времени, сети или порядка тестов; ожидать наблюдаемого состояния, не использовать произвольные sleep. Не пропускать падающие тесты и не считать flaky pass успехом.
+
+## Порог покрытия
+
+Начальный обязательный порог для написанного production-кода: statements/lines/functions ≥ 80%, branches ≥ 70%. Для реализованных критических модулей core/domain, core/day-lifecycle, core/storage и логики восстановления: statements/lines/functions ≥ 90%, branches ≥ 85% по каждому критическому модулю (контролировать отдельными glob thresholds, когда появятся файлы). При появлении очереди записи, share/import и миграций включать их в критический набор независимо от расположения. Включать в измерение неимпортированные production-файлы; исключать только декларации, generated code и обоснованные технические точки входа, не бизнес-логику. Документировать исключения. Не снижать пороги ради зелёного CI; покрытие не заменяет T-сценарии. Порог не означает, что код уже существует или тесты уже прошли.
+
+## Команды и CI
+
+- npm ci — чистая воспроизводимая установка по lockfile; закрепить поддерживаемую Node LTS.
+- npm run lint / lint:fix — проверка без warnings и явное исправление.
+- npm run format / format:check — форматирование и проверка без изменения файлов.
+- npm run typecheck — без emit; npm test — watch; npm run test:run — однократный запуск; npm run test:coverage — тесты с порогами; npm run build — production build.
+- npm run check — format:check → lint → typecheck → test:coverage → build. npm run test:e2e — Playwright; отдельный CI job.
+- GitHub Actions на каждый PR и push в main: чистая установка, check, E2E. Стабильные имена checks, минимальные permissions, timeout/concurrency, фиксированные версии actions, отчёты и traces с синтетическими данными. Не скрывать ошибки через continue-on-error или passWithNoTests.
+- Dependabot: npm и GitHub Actions, weekly, без auto-merge; security triage, обновления проходят тот же CI. Не использовать audit fix --force.
+- Не сливать изменения с красными проверками. Защиту ветки/ruleset настроить отдельным поручением владельца; до этого соблюдение правила merge организационное. Настройки репозитория не менять самовольно.
 
 ## Устройства
 

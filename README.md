@@ -8,9 +8,10 @@
 
 1. Прочитайте [AGENTS.md](AGENTS.md) — обязательные инструкции для разработчиков и ИИ-агентов.
 2. Ознакомьтесь с [PRODUCT.md](docs/PRODUCT.md) и [ARCHITECTURE.md](docs/ARCHITECTURE.md).
-3. Изучите [STORAGE.md](docs/STORAGE.md), [PLATFORM.md](docs/PLATFORM.md) и [TESTING.md](docs/TESTING.md).
-4. Выберите ближайшую незавершённую задачу из [ROADMAP.md](docs/ROADMAP.md). Сверяйте принятые решения с [DECISIONS.md](docs/DECISIONS.md).
-5. После изменений обновите [CHANGELOG.md](CHANGELOG.md), документацию и версию приложения, если она уже реализована.
+3. Для любых UI-задач обязательно прочитайте [design.md](docs/design.md) и каталог [docs/ui](docs/ui/README.md), когда он появится (#12).
+4. Изучите [STORAGE.md](docs/STORAGE.md), [PLATFORM.md](docs/PLATFORM.md) и [TESTING.md](docs/TESTING.md).
+5. Выберите ближайшую незавершённую задачу из [ROADMAP.md](docs/ROADMAP.md). Сверяйте принятые решения с [DECISIONS.md](docs/DECISIONS.md).
+6. После изменений обновите [CHANGELOG.md](CHANGELOG.md), документацию и версию приложения, если она уже реализована.
 
 ## Принципы
 
@@ -28,6 +29,7 @@
 |---|---|
 | `AGENTS.md` | Порядок работы, ограничения и правила для Codex |
 | `docs/PRODUCT.md` | Продукт, сценарии, UX и критерии приёмки |
+| `docs/design.md` | Нормативная дизайн-система, FSD UI, компоненты, моменты |
 | `docs/ARCHITECTURE.md` | Модули, границы, стек |
 | `docs/STORAGE.md` | Модель данных, смена дня, сохранение, резервные копии |
 | `docs/PLATFORM.md` | Android, iOS, PWA, Share Target, файлы |

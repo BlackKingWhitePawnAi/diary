@@ -4,6 +4,8 @@
 
 ### Added
 
+- План следующего этапа #16: специализированная библиотека тем, typed token contract с единым источником CSS/TS, рецепты и полная матрица типографики компонентов. Это задания/заготовки для агентов, не реализованные зависимости.
+
 - CSS foundation: semantic light/dark themes, пять акцентов, typography, spacing, geometry, safe-area, motion, reset и FSD-каркас с контрактами слоёв. Standalone contrast tests; React integration и CI ещё предстоят.
 
 - Нормативная дизайн-система docs/design.md: typography, tokens, FSD UI, 5-минутные моменты, документация компонентов без Storybook. Epic #9 и задачи #10–#15.

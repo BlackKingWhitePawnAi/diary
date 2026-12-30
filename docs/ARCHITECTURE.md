@@ -17,7 +17,8 @@ src/
   entities/                # day, moment, attachment (model/ui, без дублирования core)
   shared/
     ui/                    # reusable primitives, CSS Modules
-    styles/                # semantic tokens, themes, typography, reset
+    styles/                # исходный CSS foundation / generated CSS после #16
+    theme/                 # план: typed token contract, recipes, theme adapter (#16)
     lib/
     api/                   # adapters при необходимости
   core/                    # headless technical kernel (не FSD UI layer)
@@ -35,7 +36,7 @@ docs/
   ui/                      # catalog + component contracts; no Storybook
 ```
 
-Фундамент слоёв создан через README-контракты и реальные CSS-файлы в shared/styles и app/styles. React bootstrap, slices и core implementation ещё предстоят. Не создавать пустые slices. app → pages → widgets → features → entities → shared; публичные index.ts, no same-layer cross-slice imports (документированное исключение entity @x). Core не импортирует UI; shared/ui не импортирует core. Model/app используют публичные core ports/services, concrete adapters подключаются в composition root. #10–#12 обеспечивают фундамент до экранов; #13 определяет модель моментов до #2.
+Фундамент слоёв создан через README-контракты и реальные CSS-файлы в shared/styles и app/styles. React bootstrap, slices и core implementation ещё предстоят. #16 выбирает специализированную библиотеку тем, единственный типизированный источник токенов и способ генерации CSS/TS; CSS Modules — исходный подход до ADR. Зависимость библиотеки изолировать через публичный shared/theme contract, app подключает provider. Не создавать пустые slices. app → pages → widgets → features → entities → shared; публичные index.ts, no same-layer cross-slice imports (документированное исключение entity @x). Core не импортирует UI; shared/ui не импортирует core. Model/app используют публичные core ports/services, concrete adapters подключаются в composition root. #10 → #16 → #11 → #12 обеспечивают фундамент до экранов; #13 определяет модель моментов до #2.
 
 ## Границы
 

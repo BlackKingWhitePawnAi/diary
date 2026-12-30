@@ -1,6 +1,6 @@
 # Diary — Design system
 
-Статус: нормативная спецификация v0.1 (30.12.2026), CSS-фундамент добавлен; интеграция с React, компоненты и CI ещё предстоят. Изменения токенов и контрактов сначала в этом документе, затем код, тесты и каталог компонентов. Продуктовые инварианты из PRODUCT/STORAGE/SECURITY обязательны.
+Статус: нормативная спецификация v0.1 (30.12.2026), CSS-фундамент и FSD-каркас добавлены как заготовки для агентов; типизированная система тем (#16), React, компоненты и CI ещё предстоят. Изменения токенов и контрактов сначала в этом документе, затем код, тесты и каталог компонентов. Продуктовые инварианты из PRODUCT/STORAGE/SECURITY обязательны.
 
 ## 1. Принципы
 
@@ -29,7 +29,7 @@
 
 ## 3. Цветовые токены
 
-Цепочка: palette primitives → semantic CSS variables → component tokens при необходимости → CSS Modules. Компоненты не знают hex и названия палитр. Нейтральные цвета не меняются с accent. Все перечисленные hex — исходные значения, подлежат автоматической проверке контраста до merge; при несоответствии менять спецификацию, а не локальный CSS.
+Цепочка: единый типизированный источник (#16) → palette primitives → semantic token contract / CSS variables → component recipes → CSS Modules или согласованный библиотечный styling mechanism. Текущий CSS — исходные значения, не окончательный ручной реестр. Компоненты не знают hex и названия палитр. Нейтральные цвета не меняются с accent. Все перечисленные hex — исходные значения, подлежат автоматической проверке контраста до merge; при несоответствии менять спецификацию, а не локальный CSS.
 
 | Semantic token | Light | Dark |
 |---|---|---|
@@ -56,6 +56,16 @@
 | sky | #BFD7E4 / #263D4D / #E1EDF3 / #345D76 | #A8C9DD / #1E3445 / #273844 / #B5D7EA |
 
 Контраст WCAG 2.2 AA: обычный текст >=4.5:1, крупный >=3:1, значимые границы/иконки/focus >=3:1 относительно соседнего фона. Проверять все используемые пары обеих тем и всех пресетов (включая soft и состояния). Divider декоративный, не заменяет border-control. Тема system/light/dark независимо от accent; default system/paper. Сохранение через settings adapter локально, отсутствие FOUC насколько возможно, system changes live только в system. Применять color-scheme для нативных полей. Не давать произвольный hex в MVP.
+
+### Развитие: типизированная дизайн-система (#16)
+
+После #10, до #11/#12 агент выбирает специализированную библиотеку токенов/тем, совместимую с React + Vite + strict TS, без обязательного полного UI-kit. Кандидаты для исследования: vanilla-extract, Panda CSS, Style Dictionary с theme adapter; это не утверждённые зависимости. Проверить актуальные официальные docs, лицензии, maintenance, размер и build/runtime cost, CSS variables, typed variants, local-first. Выбрать один подход и записать ADR. CSS Modules остаются исходным подходом до ADR; не поддерживать два конкурирующих styling механизма.
+
+Канонический источник (TS или типизированная схема библиотеки) порождает CSS variables и typed public API из одной структуры. Не вести CSS и TS вручную параллельно. Предлагаемый FSD сегмент src/shared/theme: публичный index.ts, semantic token contract, ThemeMode/AccentPreset/ResolvedTheme, TypographyRole, component recipes, provider/controller и settings port (конкретная организация по ADR). App подключает provider; core не зависит от UI. Контракт не позволяет неизвестные роли/variants; raw palette скрыта от компонентов. Генерация детерминирована, CI ловит drift. Сохранить исходные значения, 102 contrast checks, safe-area, reduced motion и независимость accent от theme mode; не допускать remount редактора при изменении темы. Provider не требует внешнего сервиса, preferences валидируются, отказ хранения не ломает приложение.
+
+### Типографика как компонентный контракт
+
+Роли выше — базовый минимум, а не только стили body/headings. Типографический рецепт объединяет font family/size/weight/line-height, при необходимости letter-spacing/numeric variant/wrapping; color отдельная semantic role. Semantic HTML не зависит от visual role. Типографика задаётся для всех текстовых слотов shared/ui и domain UI (включая placeholder, helper/error, подписи, меню, диалоги, metadata, статусы, Markdown editor/read mode). Для иконок и layout без текста — N/A. До #12 подготовить и согласовать матрицу component/slot → TypographyRole / default / allowed variants по [заготовке](ui/typography.md). Все новые текстовые слоты обязаны иметь typed role и тест; raw font properties и произвольные font props запрещены. Поддержать 19px дневника, поля >=16px, системный font stack, 200% text resize и длинные строки.
 
 ## 4. Геометрия и motion
 
@@ -84,7 +94,7 @@
 - src/shared/styles/ — tokens.css, themes.css, typography.css, reset.css; src/shared/lib/ — общие утилиты; src/shared/api/ — platform/storage adapters при необходимости.
 - src/core/ — существующий проектный план headless domain/ports/storage/lifecycle/platform как отдельное техническое ядро, не FSD слой UI; не дублировать domain в entities. Core не импортирует FSD/UI; shared UI не импортирует core. Features/entities model или app composition используют публичные core ports/services; конкретные adapters подключаются в composition root, React не обращается к IDB/OPFS.
 
-Импорт сверху вниз app → pages → widgets → features → entities → shared (можно пропускать слои). Между слайсами одного уровня запрещены прямые импорты; исключение только документированный @x при реальной связи entities. Публичный index.ts каждого slice; внутри slice относительные импорты без barrel cycles. Не создавать пустые слои/папки ради схемы. UI на CSS Modules; глобальный CSS только reset/tokens/themes/типографическая база. React props variants/size/disabled/loading, не произвольные цвета/размеры. Icons локальный единый Icon registry (свои SVG или совместимые по лицензии, без отдельного пакета по умолчанию), currentColor, aria-hidden если decorative, label у icon-only controls.
+Импорт сверху вниз app → pages → widgets → features → entities → shared (можно пропускать слои). Между слайсами одного уровня запрещены прямые импорты; исключение только документированный @x при реальной связи entities. Публичный index.ts каждого slice; внутри slice относительные импорты без barrel cycles. Не создавать пустые слои/папки ради схемы. UI на CSS Modules до ADR #16; выбранный механизм должен обеспечивать те же границы, token contract и отсутствие разрозненных стилей; глобальный CSS только reset/tokens/themes/типографическая база. React props variants/size/disabled/loading, не произвольные цвета/размеры. Icons локальный единый Icon registry (свои SVG или совместимые по лицензии, без отдельного пакета по умолчанию), currentColor, aria-hidden если decorative, label у icon-only controls.
 
 | Компоненты shared/ui | Контракт |
 |---|---|
@@ -119,8 +129,8 @@ Storybook НЕ добавлять. Создать docs/ui/README.md (катал�
 
 Строго запрещены hardcoded hex/rgb/hsl, raw font-size/weight/line-height, gap/padding/margin/radius/shadow/duration/z-index, дублированные global classes, произвольные inline styles и локальные копии UI controls вне token definitions/reset/документированных технических исключений. Layout intrinsic values 0/auto/100%/fr, breakpoint definitions, SVG geometry, динамическая измеренная геометрия допустимы по явному allowlist с причиной; пользовательские данные не становятся CSS. Feature-specific layout использует токены, не создаёт новые примитивы вместо shared. Новое значение — сначала обновить спецификацию и central token, новый reusable pattern — добавить/расширить компонент с тестом и документацией. Запрет `!important` без обоснования.
 
-Автоматизировать ESLint import boundaries и CSS token guard (Stylelint или маленький AST-based dev script; без runtime dependency, не regex-only обход), проверять TSX inline style/цветовые literals и CSS Modules, allowlist scoped, негативные fixtures. `npm run lint:styles` и `lint:architecture` входят в `npm run check`/CI, предупреждения блокируют. Проверять public API и существование docs для реализованных компонентов. Тесты RTL (roles/keyboard/focus/states), Vitest (theme persistence, contrast, grouping), Playwright Chromium/WebKit (320–1280, dark/light/presets, 200% zoom/text resize, reduced motion, keyboard/long text, no horizontal overflow, editor persistence/import errors). Screenshot checks optional с синтетическими данными, не заменяют behavioral tests. Реальные Android/iOS: keyboard, safe-area, paste/share при доступности; эмуляция не равна устройствам. Проверки из TESTING и пороги покрытия не ослаблять.
+Автоматизировать ESLint import boundaries и CSS token guard (Stylelint или маленький AST-based dev script; без runtime dependency, не regex-only обход), проверять TSX inline style/цветовые literals и CSS Modules или согласованный механизм #16, включая drift CSS↔TS, raw palette imports, неизвестные typography variants и отсутствующие text-slot contracts, allowlist scoped, негативные fixtures. `npm run lint:styles` и `lint:architecture` входят в `npm run check`/CI, предупреждения блокируют. Проверять public API и существование docs для реализованных компонентов. Тесты RTL (roles/keyboard/focus/states), Vitest (theme persistence, contrast, grouping), Playwright Chromium/WebKit (320–1280, dark/light/presets, 200% zoom/text resize, reduced motion, keyboard/long text, no horizontal overflow, editor persistence/import errors). Screenshot checks optional с синтетическими данными, не заменяют behavioral tests. Реальные Android/iOS: keyboard, safe-area, paste/share при доступности; эмуляция не равна устройствам. Проверки из TESTING и пороги покрытия не ослаблять.
 
 ## 9. Definition of Done
 
-Документация + токены + shared/ui до разработки экранов. Каждый UI PR: нет неразрешённых стилей/импортов, переиспользованы компоненты, документация актуальна, доступны keyboard/focus/reader, обе темы и все используемые accent presets, reduced motion, мобильная клавиатура, ошибки/пустые состояния, нет потери данных. Зелёные lint/style/architecture/typecheck/tests/coverage/build/E2E по AGENTS и TESTING; проверенные платформы и ограничения указаны. Не считать дизайн утверждённым по одному скриншоту; не публиковать релиз автоматически.
+Документация + CSS foundation #10 + типизированная система #16 + guards #11 + shared/ui #12 до разработки экранов. Каждый UI PR: нет неразрешённых стилей/импортов, переиспользованы компоненты, документация актуальна, доступны keyboard/focus/reader, обе темы и все используемые accent presets, reduced motion, мобильная клавиатура, ошибки/пустые состояния, нет потери данных. Зелёные lint/style/architecture/typecheck/tests/coverage/build/E2E по AGENTS и TESTING; проверенные платформы и ограничения указаны. Не считать дизайн утверждённым по одному скриншоту; не публиковать релиз автоматически.

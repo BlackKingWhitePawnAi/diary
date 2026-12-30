@@ -1,9 +1,9 @@
 # Design tokens
 
-Source of truth: [design.md](../../../docs/design.md). Load through `src/app/styles/index.css` once; React bootstrap is not yet implemented.
+Initial scaffold for agents, not the final manual registry. #16 selects a typed theme/token library and one canonical source that emits CSS and TS references; do not mirror values manually. Source specification: [design.md](../../../docs/design.md). Load through `src/app/styles/index.css` once; React bootstrap is not yet implemented.
 
 - `tokens.css`: raw palette primitives and shared typography, spacing, geometry, safe area, motion.
-- `themes.css`: semantic roles. Set data-theme and data-accent on document.documentElement; CSS follows system preferences automatically when theme is system or absent. Explicit light/dark overrides system. Default paper. Persistence/settings adapter is pending #10/#6.
+- `themes.css`: semantic roles. Set data-theme and data-accent on document.documentElement; CSS follows system preferences automatically when theme is system or absent. Explicit light/dark overrides system. Default paper. Persistence/settings adapter is pending #10/#16/#6.
 - `reset.css`, `typography.css`: baseline only; journal typography is applied by the editor/components.
 - Components consume semantic --color-* and role-specific tokens, not --palette-* or --selected-* internals.
 - Focus ring is offset outside the control onto a neutral or soft surface. If an indicator must be drawn inside a filled accent surface, use --color-focus-on-accent (not accent-ink).

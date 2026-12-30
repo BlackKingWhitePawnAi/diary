@@ -28,6 +28,19 @@
 | T21 | Mobile keyboard/safe-area, 320–1280px, long content/200% zoom | Caret и действия видны, нет overflow страницы, focus restore |
 | T22 | Нарушение токенов/FSD/отсутствие docs | lint:styles/lint:architecture/документационный gate блокируют CI |
 
+## Диагностика и release identity (до #7)
+
+| ID | Сценарий | Ожидаемый результат |
+|---|---|---|
+| T23 | Trace/transaction/rejection, concurrent operations | Нет ложного commit; один terminal на span, корректный outcome |
+| T24 | Privacy injection: synthetic text, URL, filenames, error/stack | Не попадают в store/export даже в Debug; строгая schema |
+| T25 | TTL/quota/bounds/multi-tab clear/failure logger | Ограниченный журнал, корректные счётчики, дневник не изменён |
+| T26 | Version/SHA/worker mismatch, dirty build | Фактическая identity или unknown, safe update |
+| T27 | Settings export/clear/report, offline | Valid JSON, no network, подтверждение очистки, доступность |
+| T28 | Performance Basic/Debug/Performance/Off | Измеренный overhead; нет деградации ввода и autosave |
+
+Контракты [DIAGNOSTICS.md](DIAGNOSTICS.md), [RELEASE.md](RELEASE.md); критические privacy/trace/storage guards покрывать повышенными порогами. CI проверяет version/changelog consistency после #18. Тесты реализовывать вместе с #18–#21, не после релиза.
+
 ## Инструментарий и уровни тестирования
 
 - После #11 включить lint:styles, lint:architecture и проверку каталога UI в npm run check/CI. См. design.md §8; отдельные negative fixtures; существующие пороги не ослаблять. Модель моментов #13 входит в критические пороги покрытия. T19–T22 — до #7.

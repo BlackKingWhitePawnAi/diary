@@ -27,6 +27,7 @@ src/
     filesystem/
     day-lifecycle/
     platform/
+    diagnostics/           # planned: typed local journal, trace, validation
   main.tsx
 public/
   manifest.webmanifest
@@ -54,6 +55,10 @@ UI → application services → domain + ports → platform/storage adapters. Н
 - Не кэшировать личные пользовательские данные как сетевые ответы. Обработчик share POST работает локально и направляет в UI только после надёжной записи очереди.
 - Новую версию активировать безопасно: не перезагружать приложение с несохранённым текстом или незавершённой загрузкой.
 - Миграции IDB совместимы с закрытием старых вкладок; обрабатывать blocked/versionchange.
+
+## Диагностика и идентификация сборки
+
+[DIAGNOSTICS.md](DIAGNOSTICS.md) и [RELEASE.md](RELEASE.md) задают контракт #18–#21. Headless diagnostics, явные trace и ports, composition root в app, отдельное bounded storage, FSD Settings; SW использует общий безопасный контракт. Domain не зависит от Logger. Версия из package.json; SHA фактического checkout, SW identity отдельно.
 
 ## Производительность
 

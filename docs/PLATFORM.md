@@ -36,3 +36,11 @@ Manifest: `share_target` с `action: /share-target`, `method: POST`, `enctype: m
 - https://capacitorjs.com/docs
 
 Поддержку проверять на фактических версиях браузеров/ОС. Эти ссылки — справочные, не результаты тестирования проекта.
+
+## Storage platform contract (ADR-018)
+
+- PWA backend — IDB + OPFS/IDB Blob. Отдельная папка — только backup destination. Secure stable origin, feature detection, persist()/persisted()/estimate().
+- Android Chrome: #22 проверяет showDirectoryPicker, сохранение handle, queryPermission/requestPermission, повторный запуск, отзыв прав, ошибки, запись после возвращения в приложение. Поддержку конкретной версии и installed PWA подтвердить; разрешение по user gesture. Не обещать постоянный grant или фоновую запись.
+- iOS Safari/Home Screen: ручной ZIP/download/share с явным действием как baseline; не обещать запись в системную папку без подтверждённого API. Передача файла не доказывает физическое сохранение.
+- Нативный этап: Android SAF и iOS document picker / app sandbox через платформенные адаптеры; приватный sandbox может удаляться при uninstall. Миграция из PWA через проверенный export/import. Автозапуск ровно в полночь и независимое хранение внутри того же origin не гарантируются.
+- Реальные устройства и подтверждение capabilities — #22, не результаты эмуляции.

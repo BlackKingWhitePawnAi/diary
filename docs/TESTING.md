@@ -73,3 +73,16 @@ Desktop Chromium для базовой разработки; реальный An
 ## Release gate
 
 Проверить build, typecheck, lint, unit и релевантные browser tests; критические T01–T08 и T14 до повседневного использования с реальными записями. Для каждой платформенной возможности указать ОС, браузер, версию, результат и ограничения. Проверка производительности: холодный старт, крупный архив, длинный текст, импорт видео на телефоне; задать измеренные baseline, затем бюджеты. Не публиковать релиз с известной тихой потерей данных.
+
+## Local-first storage gate (ADR-018, #22)
+
+| ID | Сценарий | Ожидаемый результат |
+|---|---|---|
+| T29 | IDB complete vs request success, strict/default, force-close/reload, continuous typing | Нет false saved; подтверждённые данные восстановлены в проверенных условиях, задержки и риск неподтверждённого ввода измерены |
+| T30 | persist denied, unavailable OPFS, low quota, storage failure | Явный статус/ошибка, корректный IDB Blob fallback там, где допустим; буфер для retry/copy, никакого автоудаления |
+| T31 | Directory permission revoke/restart, missing picker, manual export/share | Безопасный fallback; export handed off не равно verified backup; проверка Android/iOS |
+| T32 | Interrupted backup, wrong checksum, clean-profile round-trip, origin clear (synthetic only) | Последняя целая копия не разрушена; canonical moments/metadata и sealed state восстановлены, конфликт без overwrite |
+| T33 | OPFS partial write, stale pending, backend change, large file, low memory | Идемпотентное recovery, доступность старых backend refs, bounded memory, сохранность единственной копии |
+| T34 | Stable origin, PWA update, origin migration | Данные остаются при обновлении origin; перенос через проверенный export/import; новый origin не выдаётся за старый |
+
+T29–T32/T34 в применимой текстовой части до #7; T30/T32/T33 для медиа до 0.2.0. Не выполнять разрушительные проверки на реальных дневниках. Указать OS/browser/version/device, замеры и неподтверждённые случаи; эмуляция не заменяет устройства. #22 не закрывать без фактических результатов (при необходимости разделить текстовую и медиа-часть на подзадачи).

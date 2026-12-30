@@ -63,3 +63,18 @@ UI → application services → domain + ports → platform/storage adapters. Н
 ## Производительность
 
 Не загружать весь архив и все вложения при старте. Показывать редактор сразу после чтения сегодняшней записи; тяжёлые функции загружать по необходимости. Файлы обрабатывать потоково или порциями, не переводить большие видео в base64. Не выполнять длительные операции в UI-потоке, если они блокируют ввод.
+
+## Принятое local-first хранение (ADR-004/018)
+
+Нормативный контракт — [STORAGE.md](STORAGE.md). Канонический Day/Moment + metadata/revision/queues в IndexedDB, оригинальные вложения в OPFS с IDB Blob fallback; Cache API только для app shell. Backup — отдельный версионированный snapshot вне origin (Markdown + metadata + manifest + оригиналы), не второй live source. Нативная реализация позже через headless ports; Capacitor не нужен для MVP.
+
+```text
+FSD UI → application services → domain + storage ports
+                                    ↓ composition root
+                     IndexedDB (canonical) + OPFS / IDB Blob
+                                    ↓ consistent snapshot
+                          BackupService → BackupDestination
+                              ZIP / directory / future native
+```
+
+core/storage — transactional adapters и recovery; core/filesystem — binary adapters и backup destinations; core/platform — capability/permissions; core/day-lifecycle — seal/rollover; core/domain — инварианты и ports без browser globals. Конкретные пути и интерфейсы уточнить в #2/#13, без пустых заглушек. Settings читает состояние через services. #22 обязателен до соответствующей реализации; capability tests не подменять архитектурной схемой.

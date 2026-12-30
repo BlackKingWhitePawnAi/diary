@@ -77,4 +77,4 @@ FSD UI → application services → domain + storage ports
                               ZIP / directory / future native
 ```
 
-core/storage — transactional adapters и recovery; core/filesystem — binary adapters и backup destinations; core/platform — capability/permissions; core/day-lifecycle — seal/rollover; core/domain — инварианты и ports без browser globals. Конкретные пути и интерфейсы уточнить в #2/#13, без пустых заглушек. Settings читает состояние через services. #22 обязателен до соответствующей реализации; capability tests не подменять архитектурной схемой.
+core/storage — transactional adapters и recovery; core/filesystem — binary adapters и backup destinations; core/platform — capability/permissions; core/day-lifecycle — seal/rollover; core/domain — инварианты и ports без browser globals. Чистые domain contracts и grouping определить в #13, persistence реализовать в #2, без пустых заглушек. Settings читает состояние через services. #22 (текст/backup) и #23 (медиа) обязательны до соответствующей реализации; capability tests не подменять архитектурной схемой.

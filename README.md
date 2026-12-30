@@ -8,11 +8,11 @@
 
 1. Прочитайте [AGENTS.md](AGENTS.md) — обязательные инструкции для разработчиков и ИИ-агентов.
 2. Ознакомьтесь с [PRODUCT.md](docs/PRODUCT.md) и [ARCHITECTURE.md](docs/ARCHITECTURE.md).
-3. Для любых UI-задач обязательно прочитайте [design.md](docs/design.md) и каталог [docs/ui](docs/ui/README.md), когда он появится (#12).
+3. Для любых UI-задач обязательно прочитайте [design.md](docs/design.md) и планируемый каталог [docs/ui](docs/ui/README.md).
 4. Изучите [STORAGE.md](docs/STORAGE.md), [PLATFORM.md](docs/PLATFORM.md) и [TESTING.md](docs/TESTING.md).
-5. Выберите ближайшую незавершённую задачу из [ROADMAP.md](docs/ROADMAP.md). Сверяйте принятые решения с [DECISIONS.md](docs/DECISIONS.md).
+5. Следуйте единственной очереди [ROADMAP.md](docs/ROADMAP.md) и gate из AGENTS.md: один активный issue, следующий только после verified merge и закрытия предыдущего. Сверяйте решения с [DECISIONS.md](docs/DECISIONS.md).
 6. Изучите [RELEASE.md](docs/RELEASE.md) и [DIAGNOSTICS.md](docs/DIAGNOSTICS.md) — обязательные правила версий, логов и инцидентов (#17–#21).
-7. После изменений обновите [CHANGELOG.md](CHANGELOG.md), документацию и версию приложения, если она уже реализована.
+7. После изменений выполните Definition of Done из AGENTS.md и правила [RELEASE.md](docs/RELEASE.md).
 
 Проверка исходных цветовых токенов до bootstrap: `node --test tests/design-tokens.test.mjs`. Полный CI появится в #8; подключение стилей — в #1/#10.
 

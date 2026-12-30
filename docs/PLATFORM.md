@@ -43,4 +43,4 @@ Manifest: `share_target` с `action: /share-target`, `method: POST`, `enctype: m
 - Android Chrome: #22 проверяет showDirectoryPicker, сохранение handle, queryPermission/requestPermission, повторный запуск, отзыв прав, ошибки, запись после возвращения в приложение. Поддержку конкретной версии и installed PWA подтвердить; разрешение по user gesture. Не обещать постоянный grant или фоновую запись.
 - iOS Safari/Home Screen: ручной ZIP/download/share с явным действием как baseline; не обещать запись в системную папку без подтверждённого API. Передача файла не доказывает физическое сохранение.
 - Нативный этап: Android SAF и iOS document picker / app sandbox через платформенные адаптеры; приватный sandbox может удаляться при uninstall. Миграция из PWA через проверенный export/import. Автозапуск ровно в полночь и независимое хранение внутри того же origin не гарантируются.
-- Реальные устройства и подтверждение capabilities — #22, не результаты эмуляции.
+- Реальные устройства: #22 — текст/backup probe, #23 — media probe, #7 — готовое текстовое приложение; эмуляция не заменяет их.

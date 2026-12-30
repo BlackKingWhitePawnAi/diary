@@ -6,31 +6,36 @@ React, React DOM, TypeScript strict, Vite, CSS, Web App Manifest, Service Worker
 
 ## Целевая структура (не существующий код)
 
+FSD для приложения/UI, отдельное headless core. Нормативная дизайн-спецификация — [design.md](design.md).
+
 ```text
 src/
-  app/                    # bootstrap, navigation, lifecycle
-  components/             # минимальные общие компоненты
-  features/
-    editor/
-    memories/
-    attachments/
-    share-target/
-    voice-recorder/
-    backup/
-    settings/
-  core/
-    domain/               # models, invariants
-    storage/              # IndexedDB repositories, transactions
-    filesystem/           # OPFS / fallback adapters
-    day-lifecycle/        # clock, rollover, sealing
-    platform/             # capability detection, share, files
-  hooks/
-  styles/
+  app/                     # bootstrap, providers, theme, navigation, composition
+  pages/                   # today, memories, settings
+  widgets/                 # day-header, day-timeline, capture-toolbar
+  features/                # editor, attachments, share-target, voice-recorder, backup, settings
+  entities/                # day, moment, attachment (model/ui, без дублирования core)
+  shared/
+    ui/                    # reusable primitives, CSS Modules
+    styles/                # semantic tokens, themes, typography, reset
+    lib/
+    api/                   # adapters при необходимости
+  core/                    # headless technical kernel (не FSD UI layer)
+    domain/
+    storage/
+    filesystem/
+    day-lifecycle/
+    platform/
   main.tsx
 public/
   manifest.webmanifest
   icons/
+docs/
+  design.md
+  ui/                      # catalog + component contracts; no Storybook
 ```
+
+Не создавать пустые slices. app → pages → widgets → features → entities → shared; публичные index.ts, no same-layer cross-slice imports (документированное исключение entity @x). Core не импортирует UI; shared/ui не импортирует core. Model/app используют публичные core ports/services, concrete adapters подключаются в composition root. #10–#12 обеспечивают фундамент до экранов; #13 определяет модель моментов до #2.
 
 ## Границы
 

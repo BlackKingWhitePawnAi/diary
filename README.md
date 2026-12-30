@@ -11,7 +11,8 @@
 3. Для любых UI-задач обязательно прочитайте [design.md](docs/design.md) и каталог [docs/ui](docs/ui/README.md), когда он появится (#12).
 4. Изучите [STORAGE.md](docs/STORAGE.md), [PLATFORM.md](docs/PLATFORM.md) и [TESTING.md](docs/TESTING.md).
 5. Выберите ближайшую незавершённую задачу из [ROADMAP.md](docs/ROADMAP.md). Сверяйте принятые решения с [DECISIONS.md](docs/DECISIONS.md).
-6. После изменений обновите [CHANGELOG.md](CHANGELOG.md), документацию и версию приложения, если она уже реализована.
+6. Изучите [RELEASE.md](docs/RELEASE.md) и [DIAGNOSTICS.md](docs/DIAGNOSTICS.md) — обязательные правила версий, логов и инцидентов (#17–#21).
+7. После изменений обновите [CHANGELOG.md](CHANGELOG.md), документацию и версию приложения, если она уже реализована.
 
 Проверка исходных цветовых токенов до bootstrap: `node --test tests/design-tokens.test.mjs`. Полный CI появится в #8; подключение стилей — в #1/#10.
 
@@ -39,6 +40,8 @@
 | `docs/TESTING.md` | План тестирования и матрица критических сценариев |
 | `docs/ROADMAP.md` | Порядок разработки |
 | `docs/DECISIONS.md` | Журнал проектных решений и открытых вопросов |
+| `docs/RELEASE.md` | SemVer, build identity, changelog, release gate |
+| `docs/DIAGNOSTICS.md` | Локальный журнал, privacy, отчёты и triage |
 | `CHANGELOG.md` | История изменений |
 
 Репозиторий предназначен для исходного кода и проектной документации, а не для личных записей пользователей.

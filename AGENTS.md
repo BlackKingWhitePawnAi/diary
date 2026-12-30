@@ -70,3 +70,7 @@
 ## При противоречиях
 
 Прямое актуальное указание владельца важнее предложений документации. Существенные изменения продуктовых правил согласовать и записать в `docs/DECISIONS.md`. Не трактовать запланированную возможность как уже реализованную.
+
+## Обязательный storage contract (ADR-004/018)
+
+Владелец утвердил гибридное local-first хранение. До #2/#6 выполнить соответствующие части #22; до #7 — физические проверки текстового сценария и восстановления, медиа-часть до 0.2.0. Читать STORAGE, PLATFORM и TESTING (T29–T34). IDB canonical Day/Moment; OPFS binary с IDB Blob fallback, explicit backend refs; cache только app shell. Не использовать внешнюю папку как live DB. Только headless ports и composition root, независимый проверяемый backup, stable origin, no false saved/verified backup, no silent overwrite/auto-delete. Strict durability, picker capabilities, file limits и performance измерить; не выдавать их за подтверждённые. Изменение принятой архитектуры — отдельный ADR с согласованием владельца. Docs-only не меняет версию.

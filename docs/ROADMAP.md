@@ -9,6 +9,7 @@ Epic #17: [RELEASE](RELEASE.md) и [DIAGNOSTICS](DIAGNOSTICS.md). #18 после
 - [ ] #1: Инициализировать React + TypeScript + Vite; lockfile, strict TS, ESLint, Prettier, Vitest и обязательные скрипты с порогами покрытия.
 - [ ] #8: До активной разработки #2–#6 настроить CI на PR/push, Playwright Chromium/WebKit, Dependabot и документировать обязательные checks.
 - [ ] #10 → #16 → #11 → #12: FSD, CSS foundation, выбор библиотеки тем и единый typed token/typography contract, контроль стилей/границ в CI и shared/ui с каталогом компонентов; после #1/#8, до экранов.
+- [ ] #22: storage spike после #1/#8; текстовые capability/durability checks до #2, backup destination до #6, реальные Android/iOS и round-trip до #7. ADR-004/018 приняты; не переоткрывать выбор без нового ADR.
 - [ ] #13: контракт модели моментов до #2, реализация совместно с #2 до #3 (параллельно UI foundation).
 - [ ] #14: применить дизайн к #3/#4/#6 после #12/#13, до #7.
 - [ ] Минимальный адаптивный интерфейс: сегодня, архив, настройки.
@@ -17,7 +18,7 @@ Epic #17: [RELEASE](RELEASE.md) и [DIAGNOSTICS](DIAGNOSTICS.md). #18 после
 - [ ] App manifest, icons, Service Worker, офлайн.
 - [ ] Режим чтения прошедших дней, список/календарь.
 - [ ] Базовый переносимый экспорт и проверяемое восстановление текста; напоминание о backup.
-- [ ] #7 (после #1–#6, #8, #10–#14, #16 и #18–#21): зелёный quality gate, проверки T01–T08, T14, T16–T18 в применимой части. Версия в настройках.
+- [ ] #7 (после #1–#6, #8, #10–#14, #16, #18–#21 и текстовой части #22): зелёный quality gate, проверки T01–T08, T14, T16–T18 в применимой части. Версия в настройках.
 
 Для всех следующих этапов: тесты в том же PR, регрессионные проверки и пороги покрытия из docs/TESTING.md; не переносить их на release gate.
 
@@ -25,6 +26,7 @@ Epic #17: [RELEASE](RELEASE.md) и [DIAGNOSTICS](DIAGNOSTICS.md). #18 после
 
 - [ ] #15 (часть media): лёгкий импорт и previews в хронологии по design.md.
 
+- [ ] Медиа-часть #22: OPFS/Blob, streaming, failure/recovery, quota и большой round-trip до реализации.
 - [ ] OPFS + IDB Blob fallback, безопасные storage keys, durable pending imports.
 - [ ] Прикрепление произвольных файлов, нескольких файлов, фото/видео.
 - [ ] Голос через MediaRecorder, безопасный просмотр медиа и Markdown.

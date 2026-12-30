@@ -1,0 +1,130 @@
+/* Independent preferences: data-theme="system|light|dark", data-accent="paper|sage|rose|lavender|sky".
+   Missing or invalid preferences use system/paper. Attributes belong on document.documentElement. */
+:root {
+  --selected-light-accent: var(--palette-light-paper-accent);
+  --selected-light-on-accent: var(--palette-light-paper-on-accent);
+  --selected-light-accent-soft: var(--palette-light-paper-accent-soft);
+  --selected-light-accent-ink: var(--palette-light-paper-accent-ink);
+  --selected-dark-accent: var(--palette-dark-paper-accent);
+  --selected-dark-on-accent: var(--palette-dark-paper-on-accent);
+  --selected-dark-accent-soft: var(--palette-dark-paper-accent-soft);
+  --selected-dark-accent-ink: var(--palette-dark-paper-accent-ink);
+}
+
+:root[data-accent="sage"] {
+  --selected-light-accent: var(--palette-light-sage-accent);
+  --selected-light-on-accent: var(--palette-light-sage-on-accent);
+  --selected-light-accent-soft: var(--palette-light-sage-accent-soft);
+  --selected-light-accent-ink: var(--palette-light-sage-accent-ink);
+  --selected-dark-accent: var(--palette-dark-sage-accent);
+  --selected-dark-on-accent: var(--palette-dark-sage-on-accent);
+  --selected-dark-accent-soft: var(--palette-dark-sage-accent-soft);
+  --selected-dark-accent-ink: var(--palette-dark-sage-accent-ink);
+}
+
+:root[data-accent="rose"] {
+  --selected-light-accent: var(--palette-light-rose-accent);
+  --selected-light-on-accent: var(--palette-light-rose-on-accent);
+  --selected-light-accent-soft: var(--palette-light-rose-accent-soft);
+  --selected-light-accent-ink: var(--palette-light-rose-accent-ink);
+  --selected-dark-accent: var(--palette-dark-rose-accent);
+  --selected-dark-on-accent: var(--palette-dark-rose-on-accent);
+  --selected-dark-accent-soft: var(--palette-dark-rose-accent-soft);
+  --selected-dark-accent-ink: var(--palette-dark-rose-accent-ink);
+}
+
+:root[data-accent="lavender"] {
+  --selected-light-accent: var(--palette-light-lavender-accent);
+  --selected-light-on-accent: var(--palette-light-lavender-on-accent);
+  --selected-light-accent-soft: var(--palette-light-lavender-accent-soft);
+  --selected-light-accent-ink: var(--palette-light-lavender-accent-ink);
+  --selected-dark-accent: var(--palette-dark-lavender-accent);
+  --selected-dark-on-accent: var(--palette-dark-lavender-on-accent);
+  --selected-dark-accent-soft: var(--palette-dark-lavender-accent-soft);
+  --selected-dark-accent-ink: var(--palette-dark-lavender-accent-ink);
+}
+
+:root[data-accent="sky"] {
+  --selected-light-accent: var(--palette-light-sky-accent);
+  --selected-light-on-accent: var(--palette-light-sky-on-accent);
+  --selected-light-accent-soft: var(--palette-light-sky-accent-soft);
+  --selected-light-accent-ink: var(--palette-light-sky-accent-ink);
+  --selected-dark-accent: var(--palette-dark-sky-accent);
+  --selected-dark-on-accent: var(--palette-dark-sky-on-accent);
+  --selected-dark-accent-soft: var(--palette-dark-sky-accent-soft);
+  --selected-dark-accent-ink: var(--palette-dark-sky-accent-ink);
+}
+
+:root {
+  color-scheme: light;
+  --color-bg: var(--palette-light-bg);
+  --color-surface: var(--palette-light-surface);
+  --color-surface-raised: var(--palette-light-surface-raised);
+  --color-text: var(--palette-light-text);
+  --color-text-secondary: var(--palette-light-text-secondary);
+  --color-text-muted: var(--palette-light-text-muted);
+  --color-divider: var(--palette-light-divider);
+  --color-border-control: var(--palette-light-border-control);
+  --color-danger: var(--palette-light-danger);
+  --color-success: var(--palette-light-success);
+  --color-warning: var(--palette-light-warning);
+  --color-accent: var(--selected-light-accent);
+  --color-on-accent: var(--selected-light-on-accent);
+  --color-accent-soft: var(--selected-light-accent-soft);
+  --color-accent-ink: var(--selected-light-accent-ink);
+  --color-scrim: rgb(41 39 32 / 42%);
+  --shadow-sm: 0 2px 8px rgb(38 30 15 / 8%);
+  --shadow-overlay: 0 8px 24px rgb(38 30 15 / 14%);
+  --color-focus-ring: var(--color-accent-ink);
+  --color-focus-on-accent: var(--color-on-accent);
+  --color-selection-bg: var(--color-accent-soft);
+  --color-selection-text: var(--color-text);
+  --color-disabled-bg: var(--color-surface-raised);
+  --color-disabled-text: var(--color-text-muted);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: var(--palette-dark-bg);
+  --color-surface: var(--palette-dark-surface);
+  --color-surface-raised: var(--palette-dark-surface-raised);
+  --color-text: var(--palette-dark-text);
+  --color-text-secondary: var(--palette-dark-text-secondary);
+  --color-text-muted: var(--palette-dark-text-muted);
+  --color-divider: var(--palette-dark-divider);
+  --color-border-control: var(--palette-dark-border-control);
+  --color-danger: var(--palette-dark-danger);
+  --color-success: var(--palette-dark-success);
+  --color-warning: var(--palette-dark-warning);
+  --color-accent: var(--selected-dark-accent);
+  --color-on-accent: var(--selected-dark-on-accent);
+  --color-accent-soft: var(--selected-dark-accent-soft);
+  --color-accent-ink: var(--selected-dark-accent-ink);
+  --color-scrim: rgb(0 0 0 / 64%);
+  --shadow-sm: 0 2px 8px rgb(0 0 0 / 24%);
+  --shadow-overlay: 0 8px 24px rgb(0 0 0 / 35%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-bg: var(--palette-dark-bg);
+    --color-surface: var(--palette-dark-surface);
+    --color-surface-raised: var(--palette-dark-surface-raised);
+    --color-text: var(--palette-dark-text);
+    --color-text-secondary: var(--palette-dark-text-secondary);
+    --color-text-muted: var(--palette-dark-text-muted);
+    --color-divider: var(--palette-dark-divider);
+    --color-border-control: var(--palette-dark-border-control);
+    --color-danger: var(--palette-dark-danger);
+    --color-success: var(--palette-dark-success);
+    --color-warning: var(--palette-dark-warning);
+    --color-accent: var(--selected-dark-accent);
+    --color-on-accent: var(--selected-dark-on-accent);
+    --color-accent-soft: var(--selected-dark-accent-soft);
+    --color-accent-ink: var(--selected-dark-accent-ink);
+    --color-scrim: rgb(0 0 0 / 64%);
+    --shadow-sm: 0 2px 8px rgb(0 0 0 / 24%);
+    --shadow-overlay: 0 8px 24px rgb(0 0 0 / 35%);
+  }
+}

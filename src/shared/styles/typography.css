@@ -1,0 +1,45 @@
+/* Global typography baseline. Journal roles are applied by shared/ui and the editor. */
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-ui-body);
+  font-weight: var(--font-weight-ui-body);
+  line-height: var(--line-height-ui-body);
+  overflow-wrap: anywhere;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-code);
+  line-height: var(--line-height-code);
+  font-weight: var(--font-weight-code);
+}
+
+pre {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
+
+a {
+  color: var(--color-accent-ink);
+  text-decoration: underline;
+}
+
+time {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+::selection {
+  background: var(--color-selection-bg);
+  color: var(--color-selection-text);
+}

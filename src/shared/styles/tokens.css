@@ -1,0 +1,192 @@
+/* Palette primitives and geometry. Consume semantic roles, never raw palette values. */
+:root {
+  /* light: neutral palette */
+  --palette-light-bg: #F7F3EA;
+  --palette-light-surface: #FFFCF5;
+  --palette-light-surface-raised: #EDE7DB;
+  --palette-light-text: #292720;
+  --palette-light-text-secondary: #59544A;
+  --palette-light-text-muted: #696358;
+  --palette-light-divider: #DCD5C8;
+  --palette-light-border-control: #8C8271;
+  --palette-light-danger: #9C3733;
+  --palette-light-success: #386345;
+  --palette-light-warning: #79551D;
+  /* light: paper */
+  --palette-light-paper-accent: #E8D4A0;
+  --palette-light-paper-on-accent: #40351E;
+  --palette-light-paper-accent-soft: #F1E6C8;
+  --palette-light-paper-accent-ink: #79551D;
+  /* light: sage */
+  --palette-light-sage-accent: #C5D7B8;
+  --palette-light-sage-on-accent: #293C27;
+  --palette-light-sage-accent-soft: #E4ECDD;
+  --palette-light-sage-accent-ink: #365C38;
+  /* light: rose */
+  --palette-light-rose-accent: #E5C2C5;
+  --palette-light-rose-on-accent: #512E34;
+  --palette-light-rose-accent-soft: #F4E3E4;
+  --palette-light-rose-accent-ink: #8B424E;
+  /* light: lavender */
+  --palette-light-lavender-accent: #D4C9E9;
+  --palette-light-lavender-on-accent: #372B50;
+  --palette-light-lavender-accent-soft: #EAE4F4;
+  --palette-light-lavender-accent-ink: #614789;
+  /* light: sky */
+  --palette-light-sky-accent: #BFD7E4;
+  --palette-light-sky-on-accent: #263D4D;
+  --palette-light-sky-accent-soft: #E1EDF3;
+  --palette-light-sky-accent-ink: #345D76;
+  /* dark: neutral palette */
+  --palette-dark-bg: #1B1A17;
+  --palette-dark-surface: #25231F;
+  --palette-dark-surface-raised: #302D27;
+  --palette-dark-text: #F1EDE3;
+  --palette-dark-text-secondary: #BFB7A8;
+  --palette-dark-text-muted: #AAA294;
+  --palette-dark-divider: #49443A;
+  --palette-dark-border-control: #8D8473;
+  --palette-dark-danger: #F2A29C;
+  --palette-dark-success: #9BC4A0;
+  --palette-dark-warning: #E4BF77;
+  /* dark: paper */
+  --palette-dark-paper-accent: #D9BF83;
+  --palette-dark-paper-on-accent: #302615;
+  --palette-dark-paper-accent-soft: #393221;
+  --palette-dark-paper-accent-ink: #E4C990;
+  /* dark: sage */
+  --palette-dark-sage-accent: #AFC7A1;
+  --palette-dark-sage-on-accent: #25351F;
+  --palette-dark-sage-accent-soft: #29382A;
+  --palette-dark-sage-accent-ink: #B9D5AB;
+  /* dark: rose */
+  --palette-dark-rose-accent: #D6AAB0;
+  --palette-dark-rose-on-accent: #42242B;
+  --palette-dark-rose-accent-soft: #402B32;
+  --palette-dark-rose-accent-ink: #E6B8BF;
+  /* dark: lavender */
+  --palette-dark-lavender-accent: #C6B4E2;
+  --palette-dark-lavender-on-accent: #322442;
+  --palette-dark-lavender-accent-soft: #352D43;
+  --palette-dark-lavender-accent-ink: #D5C3EF;
+  /* dark: sky */
+  --palette-dark-sky-accent: #A8C9DD;
+  --palette-dark-sky-on-accent: #1E3445;
+  --palette-dark-sky-accent-soft: #273844;
+  --palette-dark-sky-accent-ink: #B5D7EA;
+
+  /* Typography */
+  --font-family-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  --font-family-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --font-size-date-title: 1.5rem;
+  --line-height-date-title: 1.25;
+  --font-weight-date-title: 600;
+  --font-size-heading-1: 1.625rem;
+  --line-height-heading-1: 1.25;
+  --font-weight-heading-1: 600;
+  --font-size-heading-2: 1.375rem;
+  --line-height-heading-2: 1.3;
+  --font-weight-heading-2: 600;
+  --font-size-heading-3: 1.1875rem;
+  --line-height-heading-3: 1.4;
+  --font-weight-heading-3: 600;
+  --font-size-heading-4: 1.1875rem;
+  --line-height-heading-4: 1.4;
+  --font-weight-heading-4: 600;
+  --font-size-heading-5: 1.1875rem;
+  --line-height-heading-5: 1.4;
+  --font-weight-heading-5: 600;
+  --font-size-heading-6: 1.1875rem;
+  --line-height-heading-6: 1.4;
+  --font-weight-heading-6: 600;
+  --font-size-journal-body: 1.1875rem;
+  --line-height-journal-body: 1.55;
+  --font-weight-journal-body: 400;
+  --font-size-ui-body: 1rem;
+  --line-height-ui-body: 1.4;
+  --font-weight-ui-body: 400;
+  --font-size-ui-label: 0.875rem;
+  --line-height-ui-label: 1.4;
+  --font-weight-ui-label: 500;
+  --font-size-caption: 0.8125rem;
+  --line-height-caption: 1.4;
+  --font-weight-caption: 400;
+  --font-size-timestamp: 0.8125rem;
+  --line-height-timestamp: 1.4;
+  --font-weight-timestamp: 400;
+  --font-size-code: 1rem;
+  --line-height-code: 1.5;
+  --font-weight-code: 400;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Spacing and geometry */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-pill: 9999px;
+  --icon-sm: 1rem;
+  --icon-md: 1.25rem;
+  --icon-lg: 1.5rem;
+  --icon-stroke: 1.75;
+  --control-compact: 2rem;
+  --touch-target: 2.75rem;
+  --touch-target-comfortable: 3rem;
+  --page-gutter: var(--space-4);
+  --content-max: 68ch;
+  --toolbar-height: var(--touch-target);
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --border-width: 1px;
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-right: env(safe-area-inset-right, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-left: env(safe-area-inset-left, 0px);
+  --viewport-height: 100vh;
+
+  /* Layers and motion */
+  --z-header: 10;
+  --z-toolbar: 20;
+  --z-overlay: 30;
+  --z-toast: 40;
+  --duration-press: 100ms;
+  --duration-fast: 160ms;
+  --duration-normal: 240ms;
+  --duration-slow: 320ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --page-gutter: var(--space-6);
+  }
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --viewport-height: 100dvh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-press: 0ms;
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+  }
+}

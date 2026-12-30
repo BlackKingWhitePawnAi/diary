@@ -4,7 +4,7 @@
 
 React, React DOM, TypeScript strict, Vite, CSS, Web App Manifest, Service Worker. Нативные Web API: IndexedDB, OPFS, File API, MediaRecorder, Clipboard API. По умолчанию без UI-kit, роутера и глобального менеджера состояния. Парсер Markdown и ZIP-библиотека допустимы при обосновании безопасности, размера и надёжности. Capacitor — будущий адаптер для нативных сборок, не обязательная зависимость первого PWA-релиза.
 
-## Целевая структура (не существующий код)
+## Целевая структура (частично создана)
 
 FSD для приложения/UI, отдельное headless core. Нормативная дизайн-спецификация — [design.md](design.md).
 
@@ -35,7 +35,7 @@ docs/
   ui/                      # catalog + component contracts; no Storybook
 ```
 
-Не создавать пустые slices. app → pages → widgets → features → entities → shared; публичные index.ts, no same-layer cross-slice imports (документированное исключение entity @x). Core не импортирует UI; shared/ui не импортирует core. Model/app используют публичные core ports/services, concrete adapters подключаются в composition root. #10–#12 обеспечивают фундамент до экранов; #13 определяет модель моментов до #2.
+Фундамент слоёв создан через README-контракты и реальные CSS-файлы в shared/styles и app/styles. React bootstrap, slices и core implementation ещё предстоят. Не создавать пустые slices. app → pages → widgets → features → entities → shared; публичные index.ts, no same-layer cross-slice imports (документированное исключение entity @x). Core не импортирует UI; shared/ui не импортирует core. Model/app используют публичные core ports/services, concrete adapters подключаются в composition root. #10–#12 обеспечивают фундамент до экранов; #13 определяет модель моментов до #2.
 
 ## Границы
 

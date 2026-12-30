@@ -1,6 +1,6 @@
 # Diary — Design system
 
-Статус: нормативная спецификация v0.1 (30.12.2026), реализация ещё не начата. Изменения токенов и контрактов сначала в этом документе, затем код, тесты и каталог компонентов. Продуктовые инварианты из PRODUCT/STORAGE/SECURITY обязательны.
+Статус: нормативная спецификация v0.1 (30.12.2026), CSS-фундамент добавлен; интеграция с React, компоненты и CI ещё предстоят. Изменения токенов и контрактов сначала в этом документе, затем код, тесты и каталог компонентов. Продуктовые инварианты из PRODUCT/STORAGE/SECURITY обязательны.
 
 ## 1. Принципы
 
@@ -38,14 +38,14 @@
 | --color-surface-raised | #EDE7DB | #302D27 |
 | --color-text | #292720 | #F1EDE3 |
 | --color-text-secondary | #59544A | #BFB7A8 |
-| --color-text-muted | #726C61 | #AAA294 |
+| --color-text-muted | #696358 | #AAA294 |
 | --color-divider | #DCD5C8 | #49443A |
 | --color-border-control | #8C8271 | #8D8473 |
 | --color-danger | #9C3733 | #F2A29C |
 | --color-success | #386345 | #9BC4A0 |
 | --color-warning | #79551D | #E4BF77 |
 
-Акцентные роли: `--color-accent` (заливка), `--color-on-accent` (текст/иконка на ней), `--color-accent-soft` (слабая заливка), `--color-accent-ink` (текст/ссылки/фокус на обычном фоне). Отдельные semantic tokens focus-ring (accent-ink), selection (accent-soft + text), disabled fg/bg, scrim, shadow; определить в foundation и покрыть проверками. Disabled — не единственный индикатор состояния. Ошибки/успех не кодировать только цветом.
+Акцентные роли: `--color-accent` (заливка), `--color-on-accent` (текст/иконка на ней), `--color-accent-soft` (слабая заливка), `--color-accent-ink` (текст/ссылки/фокус на обычном фоне). Дополнительные semantic tokens: focus-ring (accent-ink, внешний offset на нейтральной/soft поверхности), focus-on-accent (on-accent для внутреннего индикатора), selection (accent-soft + text), disabled (surface-raised + text-muted), scrim (light #292720 с 42% opacity; dark black с 64% opacity), shadow. Светлый text-muted уточнён до #696358 для AA на surface-raised. Disabled — не единственный индикатор состояния. Ошибки/успех не кодировать только цветом.
 
 | Preset | Light accent / on / soft / ink | Dark accent / on / soft / ink |
 |---|---|---|
@@ -65,7 +65,7 @@
 | radius | --radius-sm/md/lg/xl/pill = 8/12/16/24px/9999px |
 | icons | --icon-sm/md/lg = 16/20/24px; stroke 1.75 на viewBox 24; округлые caps/joins |
 | controls | --control-compact = 32px visual; --touch-target = 44px min width/height (предпочтительно 48 на Android); gap >=4px; hit areas не перекрываются |
-| layout | --page-gutter = 16px mobile / 24px wider; --content-max = 68ch; --toolbar-height = 44px minimum; --focus-width = 2px; --border-width = 1px |
+| layout | --page-gutter = 16px mobile / 24px wider; --content-max = 68ch; --toolbar-height = 44px minimum; --focus-width = 2px; --focus-offset = 2px; --border-width = 1px |
 | elevation | --shadow-sm: 0 2px 8px rgba(38,30,15,.08) light; dark аналог с чёрным .24; --shadow-overlay: 0 8px 24px rgba(38,30,15,.14), dark .35; border/fallback без blur |
 | layers | --z-header=10, --z-toolbar=20, --z-overlay=30, --z-toast=40; overlay stack контролируется app |
 | motion | --duration-press=100ms; --duration-fast=160ms; --duration-normal=240ms; --duration-slow=320ms; --ease-out=cubic-bezier(.2,.8,.2,1); --ease-in-out=cubic-bezier(.4,0,.2,1) |

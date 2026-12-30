@@ -1,0 +1,5 @@
+/* Global CSS entrypoint. Import once from the future React bootstrap. */
+@import "../../shared/styles/tokens.css";
+@import "../../shared/styles/themes.css";
+@import "../../shared/styles/reset.css";
+@import "../../shared/styles/typography.css";
